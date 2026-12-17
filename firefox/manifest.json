@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Ruby: Gmail Quote Trim",
+  "version": "1.0",
+  "description": "Gmail replies quote at most 4 earlier emails; older quoted history is dropped and the cursor stays at the top.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ruby-gmail-quote-trim@veered.org",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["trim.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
