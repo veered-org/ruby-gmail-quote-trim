@@ -1,7 +1,6 @@
-// Ruby (Gmail Quote Trim): when you reply, keep only the last MAX_DEPTH quoted emails.
+// Ruby (Gmail Quote Trim): when you reply, keep only the last few quoted emails. The number is on the settings page.
 (() => {
-  const MAX_DEPTH = 4;          // quoted emails kept below your reply
-  const SKIP_FORWARDS = true;   // forwards keep the full history
+  const settings = { trim: true, keep: 4, forwards: true };   // on/off, quoted emails kept, forwards keep the full history
   const NOTE = '[Earlier messages omitted]';
 
   const EDITOR = 'div[contenteditable="true"][role="textbox"]';
@@ -74,15 +73,15 @@
   function trimQuote(ed) {
     const root = [...ed.querySelectorAll('.gmail_quote')].find(q => !q.parentElement.closest('.gmail_quote'));
     if (!root) return false;
-    if (SKIP_FORWARDS) {
+    if (settings.forwards) {
       const attr = root.querySelector('.gmail_attr');
       if (attr && /Forwarded message/i.test(attr.textContent)) return true;
     }
     const starts = messageStarts(root);
-    if (starts.length <= MAX_DEPTH) return true;
+    if (starts.length <= settings.keep) return true;
 
     const r = document.createRange();
-    r.setStartBefore(starts[MAX_DEPTH]);
+    r.setStartBefore(starts[settings.keep]);
     r.setEnd(root, root.childNodes.length);
     r.deleteContents();
     const note = document.createElement('div');
@@ -109,8 +108,13 @@
   }
 
   let timer = null;
-  const scan = () => { timer = null; document.querySelectorAll(EDITOR).forEach(process); };
-  new MutationObserver(() => { if (!timer) timer = setTimeout(scan, 250); })
-    .observe(document.body, { childList: true, subtree: true });
-  scan();
+  const scan = () => { timer = null; if (settings.trim) document.querySelectorAll(EDITOR).forEach(process); };
+  const take = saved => { for (const k in settings) if (typeof saved[k] === typeof settings[k]) settings[k] = saved[k]; };
+  chrome.storage.onChanged.addListener((ch, area) => area === 'local' && take(Object.fromEntries(Object.entries(ch).map(([k, c]) => [k, c.newValue]))));
+  chrome.storage.local.get(settings, saved => {
+    take(saved || {});
+    new MutationObserver(() => { if (!timer) timer = setTimeout(scan, 250); })
+      .observe(document.body, { childList: true, subtree: true });
+    scan();
+  });
 })();

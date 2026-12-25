@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruby settings</title>
+<link rel="stylesheet" href="options.css"></head><body><main>
+  <h1><img src="icons/48.png" alt="" width="28" height="28">Ruby</h1>
+  <label class="row"><span><b>Trim long quotes</b><small>Cuts older emails from the bottom of your replies.</small></span><input type="checkbox" class="sw" id="trim"></label>
+  <div id="more">
+    <label class="row"><span><b>Emails to keep</b><small>The newest ones stay. 0 removes the whole quote.</small></span><input type="number" id="keep" min="0" max="50" step="1" inputmode="numeric"></label>
+    <label class="row"><span><b>Leave forwards whole</b><small>The person you forward to gets the full history.</small></span><input type="checkbox" class="sw" id="forwards"></label>
+  </div>
+  <p id="saved" role="status"></p>
+</main><script src="options.js"></script></body></html>

@@ -1,13 +1,39 @@
 {
   "manifest_version": 3,
-  "name": "Ruby: Gmail Quote Trim",
-  "version": "1.0",
-  "description": "Gmail replies quote at most 4 earlier emails; older quoted history is dropped and the cursor stays at the top.",
+  "name": "Ruby: Quote Trim for Gmail",
+  "version": "1.1",
+  "description": "Gmail replies quote only the last few emails; you choose how many. Older quoted history is dropped and the cursor stays at the top.",
   "content_scripts": [
     {
-      "matches": ["https://mail.google.com/*"],
-      "js": ["trim.js"],
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "trim.js"
+      ],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "options.html",
+    "default_title": "Ruby settings",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "homepage_url": "https://veered.org/gmail-quote-trim/"
 }
