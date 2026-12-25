@@ -1,4 +1,6 @@
 # Ruby: privacy policy
+
+## Privacy policy
 *Effective December 25, 2026. Ruby is a free browser add-on from Veered. Questions: support@veered.org.*
 
 Ruby works entirely on your computer. It reads Gmail's reply box to cut older quoted emails. Nothing is sent anywhere: Ruby has no server, no analytics and no advertising.

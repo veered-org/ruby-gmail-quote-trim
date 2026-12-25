@@ -29,7 +29,7 @@ That's all: the add-on is signed by Mozilla, so it stays installed when Firefox 
 
 Then reload Gmail and reply to a long thread.
 
-Already have version 1.0? In Firefox, click the link above again. In Chrome or Edge, replace the files in your `chrome` folder with the new ones, then press ↻ on Ruby's card.
+Already have version 1.0? In Firefox, click the link above again. In Chrome or Edge, replace the files in your `chrome` folder with the new ones, then press the reload button (round arrow) on Ruby's card.
 
 ## Change the settings
 Click the red gem in the toolbar (it may be under the puzzle-piece icon). Changes are saved at once and work in Gmail tabs that are already open.
